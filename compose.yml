@@ -43,7 +43,7 @@ services:
     restart: always
     command: sh -c "/entrypoint.sh db createdb && /entrypoint.sh db migrate && /entrypoint.sh run"
     ports:
-      - 127.0.0.1:9000:${HTTP_PORT}
+      - 127.0.0.1:8001:${HTTP_PORT}
     depends_on:
       plausible_db:
         condition: service_healthy
