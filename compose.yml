@@ -37,6 +37,8 @@ services:
     image: ghcr.io/plausible/community-edition:v3.1.0
     restart: always
     command: sh -c "/entrypoint.sh db createdb && /entrypoint.sh db migrate && /entrypoint.sh run"
+    ports:
+      - 127.0.0.1:8000:${HTTP_PORT}
     depends_on:
       plausible_db:
         condition: service_healthy
